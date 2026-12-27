@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Vega Car Control - Callback</title></head>
+<body>
+<p>OAuth callback. Copy the values below.</p>
+<pre id="out"></pre>
+<script>
+(function () {
+  var p = new URLSearchParams(window.location.search);
+  var code = p.get("code");
+  var state = p.get("state");
+  document.getElementById("out").textContent =
+    "code: " + (code === null ? "(none)" : code) + "\n" +
+    "state: " + (state === null ? "(none)" : state);
+})();
+</script>
+</body>
+</html>
